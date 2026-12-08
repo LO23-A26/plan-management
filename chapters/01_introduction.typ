@@ -2,12 +2,6 @@
 
 == Cadrage du projet
 
-/* Exemple d'image
-#figure(
-  image("../assets/distributed_game.png", width: 80%),
-  caption: [Schématisation de l'architecture avec 5 joueurs],
-) <archi-init>
-*/
 
 Le projet de ce semestre est une application de partage de vidéo, sur un modèle spécifique qui apporte des contraintes inhabituelles. Le réseau se fera avec un serveur central mais aussi des connexions directes entre clients. Une série de fonctionnalités a été requise par le client, avec des niveaux de priorités différents que nous utiliserons pour réguler les attentes en fonction des contraintes de temps.
 
