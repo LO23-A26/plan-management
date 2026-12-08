@@ -1,11 +1,17 @@
-name: Compile report
+name: Compile and publish report
 
 on:
   push:
+    branches:
+      - main
   pull_request:
 
 permissions:
   contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
 
 jobs:
   compile:
@@ -19,10 +25,40 @@ jobs:
         uses: typst-community/setup-typst@v4
 
       - name: Compile report
-        run: typst compile main.typ rapport.pdf
+        run: |
+          typst compile main.typ rapport.pdf
+          mkdir -p dist
+          cp rapport.pdf dist/rapport.pdf
 
       - name: Upload report
         uses: actions/upload-artifact@v4
         with:
           name: rapport
           path: rapport.pdf
+
+      - name: Upload Pages artifact
+        if: github.event_name == 'push'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  publish:
+    if: github.event_name == 'push'
+    needs: compile
+    runs-on: ubuntu-latest
+
+    permissions:
+      pages: write
+      id-token: write
+
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
