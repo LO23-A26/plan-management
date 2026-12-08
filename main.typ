@@ -30,8 +30,8 @@
 #show: make-glossary
 
 #include "chapters/01_introduction.typ"
-#include "chapters/02_developpement.typ"
-#include "chapters/03_conclusion.typ"
+#include "chapters/02_organisation.typ"
+#include "chapters/03_deroulement.typ"
 
 #bibliography("bibliography.bib")
 

@@ -1,1 +1,0 @@
-= Répartition des tâches et IA
