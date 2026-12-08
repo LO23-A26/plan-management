@@ -1,0 +1,52 @@
+name: Compile and publish report
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  compile:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: typst-community/setup-typst@v4
+
+      - name: Compile report
+        run: |
+          mkdir -p dist
+          typst compile main.typ dist/rapport.pdf
+          echo '<!doctype html><meta http-equiv="refresh" content="0; url=rapport.pdf">' > dist/index.html
+
+      - name: Upload PDF (PR et branches)
+        uses: actions/upload-artifact@v5
+        with:
+          name: rapport
+          path: dist/rapport.pdf
+
+      - name: Upload Pages artifact
+        if: github.ref == 'refs/heads/main'
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: dist
+
+  publish:
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+    needs: compile
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
