@@ -5,7 +5,7 @@
 
 Dans cette première section, nous détaillons les étapes d'organisation du projet préalables. Les éléments qui ont été modifiés en cours de projet sont mentionnés, mais le détail est disponible dans la section @deroulement.
 
-== Découpage des tâches
+== Découpage des tâches <decoupage>
 
 Les tâches suivent les versions données par les responsables développeurs. Les durées sont en jours de travail et seront revues à chaque point d’avancement. Les tâches marquées « si temps » ne sont pas obligatoires pour la version.
 
@@ -57,7 +57,7 @@ Les tâches suivent les versions données par les responsables développeurs. Le
 
 == Analyse des risques
 
-Les risques identifiés sont évalués sur une échelle de 1 à 3 en probabilité (P) et en impact (I). La criticité est le produit des deux (@fig-matrice, @tab-risques).
+Les risques identifiés sont évalués sur une échelle de 1 à 3 en probabilité (P) et en impact (I). La criticité est le produit des deux (@fig-matrice, @tab-risques). Voir détail dans le cours de LO23 @poly_cours.
 
 #let risques = (
   (id: "R1", nom: "Difficulté technique (upload, streaming vidéo)", p: 3, i: 3,
