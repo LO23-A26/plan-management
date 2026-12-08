@@ -1,4 +1,5 @@
 #import "tableau_versions.typ": development-tasks-table
+#import "risks.typ": matrice-risques, tableau-risques
 
 = Organisation
 
@@ -55,3 +56,40 @@ Les tâches suivent les versions données par les responsables développeurs. Le
 == Planification
 
 == Analyse des risques
+
+Les risques identifiés sont évalués sur une échelle de 1 à 3 en probabilité (P) et en impact (I). La criticité est le produit des deux (@fig-matrice, @tab-risques).
+
+#let risques = (
+  (id: "R1", nom: "Difficulté technique (upload, streaming vidéo)", p: 3, i: 3,
+   prev: [Upload dès le début de la V2, proto IHM Share en V1],
+   plan: [Réunion, on simplifie la fonctionnalité ou on met 2 personnes dessus]),
+  (id: "R2", nom: "Retard sur une tâche", p: 2, i: 3,
+   prev: [Points toutes les deux semaines, Kanban à jour],
+   plan: [Transfert d'une partie de la tâche à un autre membre]),
+  (id: "R3", nom: "Mauvaises estimations des durées", p: 2, i: 2,
+   prev: [Tâches « si temps » repoussées à la version suivante en priorité],
+   plan: [On réajuste le Gantt au point suivant]),
+  (id: "R4", nom: "Équipier absent (maladie, autre)", p: 2, i: 2,
+   prev: [Code commenté, tâches documentées dans le Kanban],
+   plan: [Transfert de la tâche après discussion au préalable]),
+  (id: "R5", nom: "Problème d'intégration entre modules", p: 3, i: 2, // ⚠ 6 dans ton tableau
+   prev: [Classes communes et méthodes vides dès la V1, test d'intégration IHM Share / IHM Main],
+   plan: [Semaine d'intégration après la V2 et la V3]),
+  (id: "R6", nom: "Perte de code", p: 1, i: 3,
+   prev: [Git avec push régulier, branches par module],
+   plan: [Récupération depuis le dépôt]),
+  (id: "R7", nom: "Mauvaise communication dans le groupe", p: 1, i: 2,
+   prev: [Groupe de discussion, compte rendu à chaque point],
+   plan: [Réunion pour remettre les choses à plat]),
+)
+
+#figure(
+  matrice-risques(risques),
+  caption: [Matrice des risques (probabilité x impact)],
+) <fig-matrice>
+
+#figure(
+  tableau-risques(risques),
+  caption: [Risques, prévention et plans d'action, triés par criticité],
+  kind: table,
+) <tab-risques>
