@@ -32,7 +32,7 @@
     // This should be a separate function probably, like external-link()
     show link: it => {
         if type(it.dest) == str {
-            underline(it)
+            underline(it, offset: 2pt)
         } else {
             it
         }

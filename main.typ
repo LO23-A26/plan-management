@@ -32,6 +32,10 @@
 #include "chapters/01_introduction.typ"
 #include "chapters/02_organisation.typ"
 #include "chapters/03_deroulement.typ"
+#include "chapters/04_qualite.typ"
+#include "chapters/05_inge_soutenable.typ"
+#include "chapters/06_autonotation.typ"
+#include "chapters/07_bilan.typ"
 
 #bibliography("bibliography.bib")
 
