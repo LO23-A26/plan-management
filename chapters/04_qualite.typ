@@ -217,4 +217,4 @@ Aucune règle ne fixe la quantité de commentaires à l'intérieur du code. Cert
 
 Ce seuil doit cependant rester un indicateur, car un taux élevé ne garantit pas des commentaires utiles, et un code bien nommé a parfois moins besoin d'être commenté. Il doit donc évidemment être utilisé en complément de la relecture des Pull Request.
 
-Ces trois pistes vont dans le même sens : faire passer la qualité d'une démarche reposant sur la rigueur de chacun·e à un contrôle automatique. Leur mise en place nous aurait demandé un peu plus de configuration au début du projet, mais ce temps aurait été vite rattrapé, car certains problèmes auraient pu être détectés dès l'ouverture d'une Pull Request plutôt qu'au moment de l'intégration, où ils sont plus longs à corriger.
+La mise en place de ces outils supplémentaires nous aurait demandé un peu plus de configuration au début du projet, mais ce temps aurait été vite rattrapé, car certains problèmes auraient pu être détectés dès l'ouverture d'une Pull Request plutôt qu'au moment de l'intégration, où ils sont plus longs à corriger.
