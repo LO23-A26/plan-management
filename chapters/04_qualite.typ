@@ -191,14 +191,30 @@ L'ensemble de ces tests doit passer avant la fusion d'une Pull Request car ils p
 
 Les différentes mesures mises en place sont volontairement complémentaires. Les conventions assurent une base commune, SonarQube permet d’en automatiser une partie du contrôle, tandis que les Pull Request apportent une vérification humaine et fonctionnelle. Les tests et la compilation permettent ensuite de vérifier que les modifications n'amènent pas de régression avant leur intégration.
 
-Cette démarche permet de détecter les erreurs le plus tôt possible, de limiter leur propagation entre les différents modules et de conserver un code homogène malgré le nombre important de contributeur·rice. Elle améliore aussi la maintenabilité du projet : les conventions de nommage, la documentation, les logs et l’historique Git facilitent la compréhension et le diagnostic du logiciel après son développement. 
-
-Le plan qualité ne repose donc pas sur une simple vérification en fin de projet, mais sur une série de contrôles intégrés directement dans le processus de développement. Cette approche vise à faire de la qualité une tâche continue et collective plutôt qu’une étape réalisée uniquement avant livraison du projet.
-
-== Complémentarité des actions de qualité
-
-Les différentes mesures mises en place sont volontairement complémentaires. Les conventions assurent une base commune, SonarQube permet d’en automatiser une partie du contrôle, tandis que les Pull Request apportent une vérification humaine et fonctionnelle. Les tests et la compilation permettent ensuite de vérifier que les modifications n'amènent pas de régression avant leur intégration.
-
 Cette démarche permet de détecter les erreurs le plus tôt possible, de limiter leur propagation entre les différents modules et de conserver un code homogène malgré le nombre important de contributeur·rice. Elle améliore aussi la maintenabilité du projet : les conventions de nommage, la documentation, les logs et l’historique Git facilitent la compréhension et le diagnostic du logiciel après son développement. Toutes les règles de qualité ont par ailleurs été documentées dans un fichier Markdown partagé sur le dépôt du projet, afin que chaque membre de l’équipe puisse s’y référer facilement.
 
 Le plan qualité ne repose donc pas sur une simple vérification en fin de projet, mais sur une série de contrôles intégrés directement dans le processus de développement. Cette approche vise à faire de la qualité une tâche continue et collective plutôt qu’une étape réalisée uniquement avant livraison du projet.
+
+== Pistes d'amélioration <quality-improvements>
+
+Les actions mises en place ont permis de garder un code cohérent. Certaines vérifications reposent toutefois encore sur la rigueur de chacun·e. Plusieurs outils auraient pu renforcer la qualité du projet en automatisant davantage ces contrôles.
+
+=== Analyse du code sur le dépôt avec SonarQube Cloud
+
+L'extension SonarQube for IDE que nous avons utilisée analyse le code localement, sur le poste de chaque développeur·euse, mais rien ne garantit que l'analyse a bien été consultée et respectée avant l'ouverture d'une Pull Request.
+
+SonarQube Cloud applique les mêmes règles, mais directement sur le dépôt GitHub, à chaque Pull Request. Il permet de définir un ensemble de conditions que le code doit respecter pour être accepté. Les branches peuvent ensuite être protégées sur GitHub : tant que le code ne respecte pas les conditions de qualité fixées, la Pull Request ne peut pas être fusionnée, même si elle a été approuvée par un·e relecteur·rice. Cela aurait permis de faire du respect des règles de qualité une condition indispensable à l'intégration du code, et donc d'être sûr·es qu'elles sont respectées rigoureusement.
+
+=== Mesure de la couverture de code
+
+Les tests mis en place par chacun·e vérifient les principales fonctionnalités du projet. Cependant, les tests ne sont pas systématiques dans notre projet, et certaines parties du code n'ont été vérifiées par aucun test. Cela pose problème car, si le code compile, il est poussé, et certains problèmes d'implémentation ne sont découverts que lors de la phase d'intégration.
+
+Un outil de couverture de code aurait pu être utilisé, par exemple JaCoCo, qui s'intègre à Maven. Lors de l'exécution des tests, il relève les lignes et les branches qui ont été parcourues par des tests, puis produit un rapport qui met en évidence les parties non testées. Ce rapport peut également être transmis à SonarQube Cloud, afin d'imposer une couverture de tests minimale pour le nouveau code ajouté dans chaque Pull Request.
+
+=== Suivi du taux de commentaires
+
+Aucune règle ne fixe la quantité de commentaires à l'intérieur du code. Certaines parties auraient éventuellement gagné à être davantage expliquées. SonarQube propose une option de calcul du taux de commentaires, c'est-à-dire la proportion de lignes de commentaires par rapport au nombre total de lignes. Fixer un seuil minimal aurait permis de repérer les fichiers trop peu documentés.
+
+Ce seuil doit cependant rester un indicateur, car un taux élevé ne garantit pas des commentaires utiles, et un code bien nommé a parfois moins besoin d'être commenté. Il doit donc évidemment être utilisé en complément de la relecture des Pull Request.
+
+Ces trois pistes vont dans le même sens : faire passer la qualité d'une démarche reposant sur la rigueur de chacun·e à un contrôle automatique. Leur mise en place nous aurait demandé un peu plus de configuration au début du projet, mais ce temps aurait été vite rattrapé, car certains problèmes auraient pu être détectés dès l'ouverture d'une Pull Request plutôt qu'au moment de l'intégration, où ils sont plus longs à corriger.
