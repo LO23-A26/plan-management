@@ -55,9 +55,16 @@ Les tâches suivent les versions données par les responsables développeurs. Le
 
 == Planification
 
+Au début du semestre, les tâches sont planifiées sur un diagramme de Gantt. Les fonctionnalités sont réparties entre le 7 octobre et le 16 décembre, pour laisser le temps nécessaire à leur développement. Le diagramme est présenté sur la @fig-gantt. En cours de projet, il a fallu revoir certaines dates, comme indiqué dans la section @deroulement. 
+
+#figure(
+  image("../assets/gantt.png", width: 100%),
+  caption: [Diagramme de Gantt du projet],
+) <fig-gantt>
+
 == Analyse des risques
 
-Les risques identifiés sont évalués sur une échelle de 1 à 3 en probabilité (P) et en impact (I). La criticité est le produit des deux (@fig-matrice, @tab-risques). Voir détail dans le cours de LO23 @poly_cours.
+Les risques identifiés sont évalués sur une échelle de 1 à 3 en probabilité (P) et en impact (I). La criticité est le produit des deux.  Nous suivons la démarche décrite dans le cours de LO23 @poly_cours. Nous présentons chaque risque identifié sur le @tab-risques.
 
 #let risques = (
   (id: "R1", nom: "Difficulté technique (upload, streaming vidéo)", p: 3, i: 3,
@@ -84,12 +91,14 @@ Les risques identifiés sont évalués sur une échelle de 1 à 3 en probabilit�
 )
 
 #figure(
-  matrice-risques(risques),
-  caption: [Matrice des risques (probabilité x impact)],
-) <fig-matrice>
-
-#figure(
   tableau-risques(risques),
   caption: [Risques, prévention et plans d'action, triés par criticité],
   kind: table,
 ) <tab-risques>
+
+Plusieurs risques sont identifiés comme critiques (R1, R2 et R5). Nous avons mis en place des mesures de prévention pour chacun d'eux. Un récapitulatif de la criticité de chaque risque est présenté sur la @fig-matrice.
+
+#figure(
+  matrice-risques(risques),
+  caption: [Matrice des risques (probabilité x impact)],
+) <fig-matrice>
