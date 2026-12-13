@@ -4,11 +4,14 @@
     title: "Plan de management",
     subtitle: "LO23 - Gestion de projet informatique",
     authors: (
-        "ANTOINE Victoire", 
-        "GOUTARD Florian",
-        "TESSEYRE Romain",
-        "THOMANN Eliott"
-
+        "Victoire", 
+        "Florian",
+        "Romain",
+        "Eliott",
+        "Lucas",
+        "Myriam",
+        "Jeanne",
+        "Corentin",
     ),
     // jury: ( "Pr. John Smith", "Pr. Jane Doe" ),
     semester: "A26",
