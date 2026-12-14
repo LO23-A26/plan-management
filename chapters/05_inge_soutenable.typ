@@ -1,4 +1,5 @@
 = Réflexions sur l'ingénierie soutenable
+#show table: set par(justify: false) //pour que les titres des tableaux ne soient pas justifiés à gauche sinon ça fait bizarre
 
 == Introduction 
 
@@ -41,15 +42,15 @@ La consommation est donc très dépendante de la durée et du type d'activité. 
 
 #figure(
   table(
-    columns: (auto, auto),
+    columns: (auto, auto, auto),
     stroke: 0.4pt + luma(180),
     inset: 10pt,
-    align: (center, center),
+    align: (center, center, center),
     table.header([*Appareil*], [*Durée d'utilisation moyenne*], [*Consommation annuelle moyenne (kWh/an)*]),
-    table.cell()[Ordinateur portable],[3h13/jour],[25],
-    table.cell()[Ordinateur fix], [3h54/jour],[140], 
+    table.cell()[Ordinateur portable], [3h13/jour], [25],
+    table.cell()[Ordinateur fixe], [3h54/jour], [140],
   ),
-  caption: [Consommation d'un ordinateur selon son usage],
+  caption: [Consommation annuelle moyenne selon le type d'ordinateur],
 ) <tab-conso-usage>
 
 
