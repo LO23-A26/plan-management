@@ -106,7 +106,10 @@ Plusieurs améliorations permettraient de réduire ces consommations. Limiter la
 
 === Fin de vie
 
-La fin de vie de notre application doit également être prise en compte dans son impact environnemental. Lorsqu'elle n'est plus utilisée, sa désinstallation et la suppression des vidéos téléchargées devenues inutiles permettent de libérer de l'espace de stockage. Si le service est définitivement arrêté, il faut aussi supprimer les données hébergées et arrêter les ressources serveur qui lui sont dédiées. Toutefois, la fin de vie du logiciel ne doit pas entraîner celle du matériel : les ordinateurs et les serveurs peuvent être réutilisés pour d'autres usages afin de prolonger leur durée de vie.
+La fin de vie de l'application concerne d'abord les données qu'elle laisse sur les ordinateurs. Supprimer l'application ne suffit pas : les profils et les vidéos téléchargées sont stockés dans un dossier séparé qui reste en place après la désinstallation. D'autant plus que nous n'avons pas codé la fonctionnalité de suppression de vidéo ou de compte utilisateur, il faut penser à supprimer manuellement ces fichiers pour que l'ordinateur ne conserve plus de traces de l'application. Il serait intéressant d'ajouter une fonctionnalité de suppression automatique des données lors de la désinstallation.
+
+Côté serveur, la fin de vie est simple : il n'écrit rien sur disque et conserve uniquement en mémoire la liste des utilisateur·ices connecté·es et des vidéos partagées. L'arrêter suffit à effacer toutes ses données et à libérer les ressources qu'il consomme.
+
 
 == Conception et optimisation
 === Choix de conception
