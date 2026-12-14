@@ -72,11 +72,32 @@ La distribution de notre application nécessite de prendre en compte l'hébergem
 
 Une fois l'application installée, les vidéos sont transférées directement entre les utilisateur.ice.s. Le serveur central conserve uniquement les informations nécessaires à leur référencement et à la mise en relation. Ce fonctionnement limite ses besoins en stockage et en bande passante, mais déplace une partie de la consommation vers les ordinateurs qui partagent les vidéos. Ceux-ci doivent rester allumés pendant les échanges, ce qui doit également être pris en compte dans l'évaluation environnementale de notre application.
 
-=== Usage 
+=== Usage de l'application
 
-(relatif à l'application une fois lancée)
+Pour évaluer les ressources consommées par l'application une fois lancée, un scénario type a été lancé puis mesuré sur un ordinateur portable courant, représentatif de ceux utilisés par les membres du groupe (processeur Intel Core i5-10210U de 15 W, 8 Go de mémoire vive). Le serveur et deux clients ont été lancés sur cette machine. En environ six minutes, le scénario déroule les actions suivantes : connexion, partage d'une vidéo de 245 Mo, téléchargement de cette vidéo par l'autre client, lecture de la vidéo, ajout d'un commentaire et d'une note, puis déconnexion des deux clients.
 
-%age d'utilisation CPU, taille espace disque (appli, profil utilisateur), RAM, quantité de message échangé pour un certain temps d'utilisation, énergie consommée
+Pendant tout le scénario, un script lancé dans le terminal a relevé toutes les cinq secondes le temps de calcul et la mémoire vive utilisés par chaque programme. Voici les résultats clés qui ont été obtenus :
+
+- *Processeur au repos* : moins de 0,1 % de sa capacité, pour les clients comme pour le serveur
+- *Processeur au maximum* : 56 % de sa capacité pendant la lecture d'une vidéo. À titre de comparaison, la lecture de la même vidéo avec le lecteur multimédia de Windows n'utilise qu'environ 13 % du processeur, car il confie le décodage de la vidéo à la carte graphique
+- *Mémoire vive au repos* : de 100 à 300 Mo pour un client
+- *Mémoire vive pendant le transfert d'une vidéo de 245 Mo* : de 720 à 860 Mo pour chacun des deux clients
+- *Espace disque* : 1,3 Mo pour l'application, plus la taille de chaque vidéo téléchargée. Le serveur, quant à lui, n'écrit rien sur disque.
+
+Au repos, l'application ne consomme presque rien : le processeur n'est sollicité que lorsqu'un·e utilisateur·ice agit. Le serveur reste très léger, puisqu'il ne fait que mettre les utilisateur·ices en relation : les vidéos passent directement d'un client à l'autre.
+
+#figure(
+  image("../assets/ram.png", width: 100%),
+  caption: [Mémoire vive utilisée par les clients et le serveur pendant le scénario],
+) <fig-usage-ram>
+
+La @fig-usage-ram montre l'évolution de la mémoire vive au fil du scénario. Elle reste faible tant qu'aucune vidéo n'est manipulée, puis bondit au moment du téléchargement chez les deux clients, et atteint son maximum pendant la lecture de la vidéo par le client B qui l'a précedemment téléchargée.
+
+Deux actions concentrent l'essentiel de la consommation. La lecture d'une vidéo représente à elle seule plus de 80 % du temps de calcul du scénario. Le transfert d'une vidéo mobilise beaucoup de mémoire vive : la vidéo étant chargée entièrement en mémoire puis recopiée avant l'envoi, il faut disposer de deux à trois fois sa taille. Enfin, chaque vidéo téléchargée est une copie complète du fichier, qui reste sur l'ordinateur tant que l'utilisateur·ice ne la supprime pas.
+
+L'application utilise 23 types de messages, envoyés uniquement en réponse à une action. Pendant le scénario, une dizaine de messages ont été échangés avec le serveur (connexion, partage, notifications, déconnexion) et quelques-uns directement entre les deux clients (détails de la vidéo, téléchargement, commentaire et note). La plupart ne pèsent que quelques Ko. Deux messages sont nettement plus lourds : à la connexion, le serveur envoie au nouveau client l'index complet, c'est-à-dire la liste de tous les utilisateur·ices et de toutes les vidéos partagées, dont la taille augmente avec le nombre de vidéos. Egalement, lors d'un téléchargement, la vidéo est envoyée en un seul message, qui pèse donc autant qu'elle.
+
+Plusieurs améliorations permettraient de réduire ces consommations. Limiter la définition des vidéos au moment du partage réduirait à la fois la mémoire et les données échangées. À la connexion, le serveur pourrait n'envoyer que les vidéos récentes plutôt que l'index complet.
 
 === Fin de vie
 
