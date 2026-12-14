@@ -51,7 +51,14 @@ Dans la fabrication, il faut aussi prendre en compte les locaux. Dans le cadre d
 
 Le projet LO23 a requis le travail de plus de vingt personnes, chacune utilisant un ordinateur. Les étudiant.e.s ont utilisé leur ordinateur pendant les séances de TD dédiées à cet effet mais aussi chez elleux. Cela représente une consommation énergétique non négligeable. 
 
-Pour avoir une idée de la consommation nous avons demandé aux membres du projet de remplir un formulaire à propos de leur ordinateur et de leur temps de travail. Voici les résultats : 
+Pour avoir une idée de la consommation nous avons demandé aux membres du projet de remplir un formulaire à propos de leur temps de travail en dehors du TD. Voici les résultats :
+
+#figure(
+  image("../assets/temps_travail.png", width: 100%),
+  caption: [Temps de travail hors TD par semaine, pour chaque membre du projet (anonymisé)],
+) <fig-temps-travail>
+
+En dehors des TD, les membres du projet déclarent avoir travaillé en moyenne 29 heures sur LO23 au cours du semestre (médiane de 24 heures), soit environ 555 heures au total pour l'équipe. À cela s'ajoutent les séances de TD : 3 heures par semaine pendant 12 semaines, soit 36 heures au total pour l'équipe. Au total, le projet a donc nécessité environ 591 heures de travail sur ordinateur.
 
 La consommation dépend beaucoup du matériel qui est utilisé et de la façon dont il est utilisé. Par exemple, la consommation induite par l'écriture de mails est bien moindre que celle induite par des visioconférences, elle-même bien moindre que celle induite par le streaming. Au sein même de chacun de ces usages, la consommation dépend de la durée d'utilisation et d'autres paramètres tels que les pièces jointes attachées aux mails et la définition des vidéos visionnées @emprunte_carbone_numérique.
 
