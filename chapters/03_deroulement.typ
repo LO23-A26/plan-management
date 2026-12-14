@@ -8,9 +8,9 @@ Le management de projet implique bien sûr de suivre de près le déroulement du
 
 === Impacte des mouvements sociaux
 
-En début d'année scolaire 2026, les lycéens français se mobilisent pour demander des conditions d'éducation décentes face aux politiques d'austérité appliquées notamment par le gouvernement Macron. Certains lycées sont bloqués dès septembre, et les universités suivent rapidement le mouvement. Ce mouvement est réprimé très lourdement par le gouvernement, et la police déchaine une violence inouïe sur les lycéens qui bloquent leurs établissements, mutilant plusieurs enfants et blessant des dizaines d'étudiants. L'UTC est bloquée pour la première fois de son histoire le 8 octobre, en soutient aux étudiants qui subissent des violences et au mouvement national de contestation. Ce blocage se poursuit jusqu'aux vacances, impactant fortement les étudiant.e.s et le rythme scolaire.
+En début d'année scolaire 2026, les lycéen·ne·s français·e·s se mobilisent pour demander des conditions d'éducation décentes face aux politiques d'austérité appliquées notamment par le gouvernement Macron. Certains lycées sont bloqués dès septembre, et les universités suivent rapidement le mouvement. Ce mouvement est réprimé très lourdement par le gouvernement, et la police déchaine une violence inouïe sur les lycéen·ne·s qui bloquent leurs établissements, mutilant plusieurs enfants et blessant des dizaines d'étudiant·e·s. L'UTC est bloquée pour la première fois de son histoire le 8 octobre, en soutient aux étudiant·e·s qui subissent des violences et au mouvement national de contestation. Ce blocage se poursuit jusqu'aux vacances, impactant fortement les étudiant·e·s et le rythme scolaire.
 
-Le projet LO23 est évidemment touché par ce mouvement, puisque l'accès aux salles est impossible et que certains étudiant.e.s du groupe classe sont mobilisé.e.s sur le mouvement.
+Le projet LO23 est évidemment touché par ce mouvement, puisque l'accès aux salles est impossible et que certains étudiant·e·s du groupe classe sont mobilisé·e·s sur le mouvement.
 
 === Adaptations du travail
 
