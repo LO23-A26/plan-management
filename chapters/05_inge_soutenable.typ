@@ -27,7 +27,7 @@ Dans le questionnaire que nous avons réalisé, nous avons ajouté des questions
 
 [intégrer un graph avec les données de nombre de personne et temps moyen pour les différents type de transport]
 
-A partir de ces données et d'un outil de calcul dédié @sensibilisation_impact_ademe, nous avons pu calculer l'impact carbone des déplacements des membres du projet. Nous obtenons un impact de … g CO₂e /séance. Certaines séances ont eu lieu en distanciel, pour celle-ci, nous n'avons pas eu besoin de nous déplacer. Cependant, nous étions toustes connecté.e.s en visioconférence pendant le créneaux du cours. Il est compliqué de calculer l'impact environnemental de ces visioconférences, mais en extrapolant les résultat d'une étude sur l'impact environnemental des visioconférences @visioconférence_emprunte, on peut faire une estimation approximative de cet impact : en supposant 45min toustes ensembles, et 2h15 par groupe, où chacun est dans son groupe (4 groupes de 6), et en supposant que tout le monde est présent (ce qui n'était pas le cas), on obtient une emprunte carbone de 9 465 g CO₂e /séance. 
+A partir de ces données et d'un outil de calcul dédié @sensibilisation_impact_ademe, nous avons pu calculer l'impact carbone des déplacements des membres du projet. Nous obtenons un impact de … g CO₂e /séance. Certaines séances ont eu lieu en distanciel, pour celle-ci, nous n'avons pas eu besoin de nous déplacer. Cependant, nous étions toustes connecté.e.s en visioconférence pendant le créneaux du cours. Il est compliqué de calculer l'impact environnemental de ces visioconférences, mais en extrapolant les résultat d'une étude sur l'impact environnemental des visioconférences @visioconférence_emprunte, on peut faire une estimation approximative de cet impact : en supposant 45min toustes ensembles, et 2h15 par groupe, ou chacun est dans son groupe (4 groupes de 6), et en supposant que tout le monde est présent (ce qui n'était pas le cas), on obtient une emprunte carbonne de 9 465 g CO₂e /séance. 
 
 Dans la fabrication, il faut aussi prendre en compte les locaux. Dans le cadre du projet, nous utilisons les locaux de l'UTC, qui sont chauffés, éclairés et entretenus. Ce qui a un impact aussi. Dans le cas des séances en visioconférences, nous n'utilisions pas les locaux de l'UTC, mais comme chaque membre du projet était chez lui au lieu d'être dans les locaux de l'UTC, chacun à chauffé et éclairé son logement pendant ce temps de travail, ce qui peut avoir un impact tout aussi important de part la démultiplication des salles à chauffer et éclairer.
 
@@ -35,23 +35,9 @@ Le projet LO23 a requis le travail de plus de vingt personnes, chacune utilisant
 
 Pour avoir une idée de la consommation nous avons demandé aux membres du projet de remplir un formulaire à propos de leur ordinateur et de leur temps de travail. Voici les résultats : 
 
-La consommation dépend beaucoup du matériel qui est utilisé et de la façon dont il est utilisé. Voici un tableau donnant un indicateur de la consommation en fonction de l'usage @conso_energ_ordinateur : 
+La consommation dépend beaucoup du matériel qui est utilisé et de la façon dont il est utilisé. Par exemple, la consommation induite par l'écriture de mails est bien moindre que celle induite par des visioconférences, elle-même bien moindre que celle induite par le streaming. Au sein même de chacun de ces usages, la consommation dépend de la durée d'utilisation et d'autres paramètres tels que les pièces jointes attachées aux mails et la définition des vidéos visionnées @emprunte_carbone_numérique.
 
-#figure(
-  table(
-    columns: (auto, auto, auto),
-    stroke: 0.4pt + luma(180),
-    inset: 10pt,
-    align: (center, center, center),
-    [*Etat d'utilisation*], [*Consommation en kW*], [*Durée d'utilisation*],
-    [Repos], [0.05], [1 heure],
-    [Usage léger], [0.09], [2 heures],
-    [Gaming], [0.36], [3 heures],
-  ),
-  caption: [Consommation d'un ordinateur selon son usage],
-) <tab-conso-usage>
-
-Ici, on voit bien que la consommation est très dépendante de la durée et du type d'activité. De la même façon, la consommation est très dépendante du type d'ordinateur utilisé. Voici un tableau qui met cela en évidence @conso_ordinateur : 
+La consommation est donc très dépendante de la durée et du type d'activité. De la même façon, la consommation est très dépendante du type d'ordinateur utilisé. Voici un tableau qui met cela en évidence @consommation_electric_maison : 
 
 #figure(
   table(
@@ -59,17 +45,15 @@ Ici, on voit bien que la consommation est très dépendante de la durée et du t
     stroke: 0.4pt + luma(180),
     inset: 10pt,
     align: (center, center),
-    table.header([*Type d'ordinateur*], [*Puissance active*]),
-    table.cell()[PC portable (ultra-portable, bureautique)], [20-30 W],
-    table.cell()[PC portable (usage soutenu, création)], [45-65 W],
-    table.cell()[PC fixe bureautique], [85-150 W],
-    table.cell()[PC fixe gamer (milieu de gamme)], [300-500 W],
-    table.cell()[PC fixe gamer (haut de gamme RTX)], [550-800 W],
+    table.header([*Appareil*], [*Durée d'utilisation moyenne*], [*Consommation annuelle moyenne (kWh/an)*]),
+    table.cell()[Ordinateur portable],[3h13/jour],[25],
+    table.cell()[Ordinateur fix], [3h54/jour],[140], 
   ),
-  caption: [Puissance active selon le type d'ordinateur],
-) <tab-conso-type>
+  caption: [Consommation d'un ordinateur selon son usage],
+) <tab-conso-usage>
 
-Le CPU est également à prendre en compte. En effet, la consommation varie beaucoup en fonction du CPU de l'ordinateur. Par exemple, la consommation électrique au repos à la prise (12V) d'un CPU Core-i7-7740X est de 53 W tandis que celle d'un CPU Core-i9-7900X est de 78W. Ces différences sont aussi très notables en charge. @comparatif_cpu
+
+Pour une durée d'utilisation à peine plus élevée, un ordinateur fixe consomme plus de 5 fois plus qu'un ordinateur portable. Par ailleurs, le CPU est également à prendre en compte. En effet, la consommation varie beaucoup en fonction du CPU de l'ordinateur. Par exemple, la consommation électrique au repos à la prise (12V) d'un CPU Core-i7-7740X est de 53 W tandis que celle d'un CPU Core-i9-7900X est de 78W. Ces différences sont aussi très notables en charge. @comparatif_cpu
 
 === Distribution
 
