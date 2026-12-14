@@ -39,15 +39,19 @@ La consommation dépend beaucoup du matériel qui est utilisé et de la façon d
 
 La consommation est donc très dépendante de la durée et du type d'activité. De la même façon, la consommation est très dépendante du type d'ordinateur utilisé. Voici un tableau qui met cela en évidence @consommation_electric_maison : 
 
-#table(
-  columns: (auto, auto),
-  stroke: 0.4pt + luma(180),
-  inset: 10pt,
-  align: (center, center),
-  table.header([*Appareil*], [*Durée d'utilisation moyenne*], [*Consommation annuelle moyenne (kWh/an)*]),
-  table.cell()[Ordinateur portable],[3h13/jour],[25],
-  table.cell()[Ordinateur fix], [3h54/jour],[140], 
-)
+#figure(
+  table(
+    columns: (auto, auto),
+    stroke: 0.4pt + luma(180),
+    inset: 10pt,
+    align: (center, center),
+    table.header([*Appareil*], [*Durée d'utilisation moyenne*], [*Consommation annuelle moyenne (kWh/an)*]),
+    table.cell()[Ordinateur portable],[3h13/jour],[25],
+    table.cell()[Ordinateur fix], [3h54/jour],[140], 
+  ),
+  caption: [Consommation d'un ordinateur selon son usage],
+) <tab-conso-usage>
+
 
 Pour une durée d'utilisation à peine plus élevée, un ordinateur fixe consomme plus de 5 fois plus qu'un ordinateur portable. Par ailleurs, le CPU est également à prendre en compte. En effet, la consommation varie beaucoup en fonction du CPU de l'ordinateur. Par exemple, la consommation électrique au repos à la prise (12V) d'un CPU Core-i7-7740X est de 53 W tandis que celle d'un CPU Core-i9-7900X est de 78W. Ces différences sont aussi très notables en charge. @comparatif_cpu
 
