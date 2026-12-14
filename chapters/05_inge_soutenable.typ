@@ -10,6 +10,18 @@ Un projet, qu'il soit informatique ou non, se doit de prendre en compte les enje
 Afin d'évaluer l'impact environnemental de l'intelligence artificielle liée au  développement de notre application, nous avons soumis un questionnaire à chacun.e des membres du projet afin de se rendre compte l'usage qui en a été fait. 
 Voici les résultats de ce sondage : 
 
+#figure(
+  image("../assets/usages_IA.png", width: 100%),
+  caption: [Usages de l'IA générative déclarés par les membres du projet],
+) <fig-usages-ia>
+
+#figure(
+  image("../assets/nombre_requetes_AI.png", width: 100%),
+  caption: [Nombre de requêtes d'IA textuelles par semaine, pour chaque membre du projet (anonymisé)],
+) <fig-requetes-ia>
+
+En moyenne, chaque membre a formulé 5,7 requêtes textuelles par semaine. En retenant les chiffres de cnsommation qui sont énoncés ci-dessous : cela représente environ 32 Wh et 35 ml d'eau par semaine. Cette estimation est toutefois une borne basse. En effet, les membres du groupe ont aussi pour la plupart eu recours à l'auto-complétion proposée par leur éditeur de code, et comme cela est développé ci-dessous, la consommation d'un requête dépend largement de sa complexité, et de sa nature. Dans notre cas, comme l'indique la figure @fig-usages-ia, la majorité des requêtes ont été faites pour de l'aide à la programmation. Or, ces requêtes nécessitent souvent plus de ressources que de la simple rédaction.
+
 Pour avoir une idée de ce à quoi correspond une requête en terme de consommation énergétique on peut déjà avoir en tête un chiffre clef : une requête sur chat GPT-4 représente une consommation électrique 40% plus élevée qu'une recherche Google @energie_ia. Selon l'institut de recherche Epoch AI, la consommation d'énergie d'une requête typique sur ChatGPT est d'environ 0,3 Wh @impact_ia_wikipedia @ai_footprint_ecogpt. Toutefois, cette consommation électrique dépend beaucoup des modèles puisque une requête avec le modèle DeepSeek R1 consomme 67 fois plus qu'une recherche Google. Elle dépend également beaucoup de la nature des requêtes. En effet, certaines requêtes sont plus complexes que d'autres et requièrent davantage de “réflexion” de l'IA. Cela induit une consommation d'énergie plus élevée, parfois très significativement puisque certaines requêtes requièrent jusqu'à 50 fois plus d'énergie que d'autres @energy_cost_ai. Par ailleurs, il faut ajouter aux requêtes IA “conscientes” les requêtes incluses directement dans les navigateurs de recherche.
 
 Les centres de données représentent une consommation d'électricité immense. Et cela freine l'affranchissement des pays aux énergies fossiles. Aux USA par exemple, la consommation d'énergie électrique nécessite de brûler des énergies fossiles @energie_ia. Par ailleurs, l'installation de ces centres est faite en ignorant complètement le stress hydrique des régions concernées qui, pour beaucoup d'entre elles, sont dans des situations très critiques @powering_ai. En outre, les requêtes IA représentent une consommation d'eau colossale puisque une requête ChatGPT consomme 0,32 ml d'eau @impact_ia_wikipedia. Pour illustrer encore davantage, certaines études montrent que d'ici 2030 la consommation d'eau due à l'IA pourrait égaliser les besoins annuels domestiques de 1,3 milliards de personnes @ai_environmental_cost. D'autres études montrent que l'IA consommerait désormais plus d'eau chaque année que la consommation mondiale totale d'eau en bouteille @datacenter_carbon_water_footprint. On pourrait légitimement se dire que des progrès en coût et en performance pourraient être réalisés afin de diminuer cette consommation. Or, avec l'effet rebond, même si de tels progrès étaient réalisés, ils seraient réinvestis, donc on ne consommerait pas moins.
