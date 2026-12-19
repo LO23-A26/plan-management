@@ -72,30 +72,24 @@ Le calendrier de travail final correspond au diagramme de Gantt suivant :
 
 == Outil de suivi des tâches : les Issues
 
-Certains modules ont choisi d'utiliser les _Issues_ sur Github pour faire le suivi des tâches au sein de l'équipe. En effet, celles-ci permettent de gérer simplement tout le cycle de vie de développement. 
+Certains modules ont choisi d'utiliser les _Issues_ sur Github pour faire le suivi des tâches au sein de l'équipe. En effet, celles-ci permettent de gérer simplement tout le cycle de vie de développement. Je dresse par la suite un résumé des apports de cette stratégie du point de vue du management de projet. Une page du wiki du projet a également été écrite pour mettre en avant la méthode et la détailler @wiki_issues.
 
 === Assurer l'avancée du projet
 
-- créer des tâches pour chaque version, des sous tâches au besoin, des tâches pour les bugs, notamment si ça vient d'une autre équipe.
-
-- le manager peut facilement avoir en vue l'état d'avancement, et faire des review en comprenant vite de quoi il est question, ex @backlog_main
+Les issues sont les tâches à effectuer. Elles sont créées avant chaque version, et à chaque fois qu'un besoin apparait pour une fonctionnalité ou la résolution d'un bug. Un _Epic_ est une Issue qui contient plusieurs sous-tâches, par exemple une version ou une grosse fonctionnalité. Ainsi, il est possible de voir tout de suite l'avancée du projet, de chaque version, et le nombre de bugs à résoudre. Le manager peut surveiller que les tâches soient à jour et les créer pour chaque version. Quand un autre module fait remonter un bug, le manager ou le directeur s'assure qu'une issue correspondante soit créée. Un exemple de kanban des tâches est disponible en @backlog_main.
 
 #figure(
   image("../assets/backlog_main.png", width: 90%),
   caption: "Un exemple de backlog : Main en fin de projet"
 ) <backlog_main>
 
-
 === Permettre le travail de groupe
 
-
-- répartir les tâches (assignation, voir ce qu'il y a à faire)
-- tâches bloquantes
+L'affichage des Issues sous forme de Kanban permet à chaque membre de voir tout de suite quelles tâches sont prêtes à être commencées. Les tâches bloquantes peuvent être indiquées comme tel, ce qui permet d'éviter qu'une tâche bloquée par une autre soit assignée avant la fin de cette dernière. Une fois une tâche assignée à un membre, il est facile pour les autres membres de suivre le travail effectué, de la conception à la review.
 
 === Garder une trace du processus de conception
 
-- voir dans les comm la conception
-- lien ticket - commit - branche
+Une fois une tâche assignée, l'ensemble du processus de conception et de développement peut être indiqué dans l'Issue. Les membres sont invités à dérouler dans les commentaires le processus de conception, de manière à en garder une trace et à permettre la discussion sur le sujet. Une fois une branche créée, elle est liée à l'issue, de même pour la PR, pour laquelle une nouvelle issue est également créée, permettant de clore celle-ci en cas d'échec de la PR sans fermer l'issue originelle. Il est bon d'indiquer le numéro de l'issue dans chaque commit lié à celle-ci, pour permettre de retrouver la documentation du processus de conception plus tard en cas de besoin, même une fois la branche de conception merge dans une autre. La création d'une issue de PR permet également de repérer et assigner rapidement les reviews, essentielles pour assurer des productions de qualité.
 
 === Le résultat de l'équipe Comm
 
