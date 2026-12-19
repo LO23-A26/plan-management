@@ -50,6 +50,27 @@ Les tâches suivent les versions données par les responsables développeurs. Le
 
 #development-tasks-table(taches, couleur)
 
+Ce découpage peut être représenté selon les trois structures arborescentes présentées dans le cours @poly_cours. Le PBS (_Product Breakdown Structure_) décompose le produit final en composants (@fig-pbs) : l'application cliente, le serveur et le code commun aux deux, chacun réparti entre les modules qui en ont la charge.
+
+#figure(
+  image("../assets/pbs.png", width: 100%),
+  caption: [PBS : découpage du produit UTube],
+) <fig-pbs>
+
+Le WBS (_Work Breakdown Structure_) décompose les activités à mener pour obtenir ce produit (@fig-wbs). Il reprend les tâches A à S du tableau, regroupées par version, et les complète par les activités de conception qui les précèdent : cas d'utilisation, diagrammes de séquence et de classes, définition des interfaces entre modules, maquettes et choix de conception.
+
+#figure(
+  image("../assets/wbs.png", width: 100%),
+  caption: [WBS : découpage des activités du projet],
+) <fig-wbs>
+
+Enfin, l'OBS (_Organizational Breakdown Structure_) reprend le WBS en y associant les responsables de chaque activité (@fig-obs). Les activités de conception et de fin de projet concernent les quatre modules, tandis que les fonctionnalités sont confiées à un ou deux modules, d'après la colonne « Module(s) » du tableau.
+
+#figure(
+  image("../assets/obs.png", width: 100%),
+  caption: [OBS : modules responsables de chaque activité],
+) <fig-obs>
+
 
 == Estimation des charges
 
@@ -61,6 +82,12 @@ Au début du semestre, les tâches sont planifiées sur un diagramme de Gantt. L
   image("../assets/gantt.png", width: 100%),
   caption: [Diagramme de Gantt du projet],
 ) <fig-gantt>
+
+Le chemin critique, en couleur sur la @fig-gantt, correspond à l'enchaînement A → B → C → G → I → J → M → Q → R → S. Ces tâches n'ont aucune marge : un retard sur l'une d'elles repousse directement la date de rendu du 16 décembre. Il découle des dépendances du tableau de découpage. Les classes communes (B) conditionnent tout le reste du développement, puisque les modules échangent ces objets à travers leurs interfaces. La connexion (C) est le préalable à tout échange réseau, donc au partage d'une vidéo (G). Le partage précède la consultation des détails (I), puis la lecture d'une vidéo (J) et enfin les commentaires et notes (M), qui s'affichent sur la vidéo consultée. Les tâches hors du chemin critique, comme la création de profil (F) ou la recherche (L), disposent d'une marge et pouvaient glisser sans menacer le rendu.
+
+Une semaine d'intégration et de corrections est prévue après la V2 (du 10 au 18 novembre), puis après la V3 (du 25 novembre au 2 décembre). Pendant le développement d'une version, chaque module avance de son côté en simulant les autres par des _mocks_ (voir la section @quality-tests). Ce n'est qu'à l'assemblage que les écarts apparaissent : signatures d'interface mal interprétées, messages réseau incomplets, conflits Git sur le code commun. La V2 est la première version où les fonctionnalités traversent plusieurs modules de bout en bout, par exemple le partage d'une vidéo qui mobilise IHM Share, Communication et Data. La V3 précède quant à elle les tests globaux. Ces semaines jouent donc le rôle de zones tampons : elles absorbent les retards et les corrections d'intégration, pour que la version suivante démarre sur une base stable plutôt que sur des bugs hérités.
+
+Quatre points d'avancement, les 21 octobre, 4 novembre, 18 novembre et 2 décembre, permettent de comparer l'avancement réel au planning et de le réajuster si nécessaire.
 
 == Analyse des risques
 
