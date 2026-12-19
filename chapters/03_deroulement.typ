@@ -6,30 +6,25 @@ Le management de projet implique bien sûr de suivre de près le déroulement du
 
 == Adaptations en cours de projet
 
-=== Impacte des mouvements sociaux
+=== Impact des mouvements sociaux
 
-En début d'année scolaire 2026, les lycéen·ne·s français·e·s se mobilisent pour demander des conditions d'éducation décentes face aux politiques d'austérité appliquées notamment par le gouvernement Macron. Certains lycées sont bloqués dès septembre, et les universités suivent rapidement le mouvement. Ce mouvement est réprimé très lourdement par le gouvernement, et la police déchaine une violence inouïe sur les lycéen·ne·s qui bloquent leurs établissements, mutilant plusieurs enfants et blessant des dizaines d'étudiant·e·s. L'UTC est bloquée pour la première fois de son histoire le 8 octobre, en soutient aux étudiant·e·s qui subissent des violences et au mouvement national de contestation. Ce blocage se poursuit jusqu'aux vacances, impactant fortement les étudiant·e·s et le rythme scolaire.
+En début d'année scolaire 2026, les lycéen·ne·s français·e·s se mobilisent pour demander des conditions d'éducation décentes face aux politiques d'austérité appliquées notamment par le gouvernement Macron. Certains lycées sont bloqués dès septembre, et les universités suivent rapidement le mouvement. Ce mouvement est réprimé très lourdement par le gouvernement, et la police déchaine une violence inouïe sur les lycéen·ne·s qui bloquent leurs établissements, mutilant plusieurs enfants et blessant des dizaines d'étudiant·e·s. L'UTC est bloquée pour la première fois de son histoire le 8 octobre, en soutien aux étudiant·e·s qui subissent des violences et au mouvement national de contestation. Ce blocage se poursuit jusqu'aux vacances, impactant fortement les étudiant·e·s et le rythme scolaire.
 
 Le projet LO23 est évidemment touché par ce mouvement, puisque l'accès aux salles est impossible et que certains étudiant·e·s du groupe classe sont mobilisé·e·s sur le mouvement.
 
 === Adaptations du travail
 
+Le blocage nous a obligé·e·s à revoir rapidement notre manière de travailler. Les TD se sont tenus en visioconférence sur Zoom : une réunion commune ouvrait et clôturait chaque séance, et le reste du temps chaque module travaillait dans sa propre salle de discussion. Pour que l'information continue de circuler entre les modules, des réunions entre rôles ont été organisées.
 
--TDs en visio sur ZOOM avec réunion de début et de fin en salle commune et séparation en salles de discussion pour le travail intra module, Réunion entre rôles pour échanges d’informations extramodules
+Ce changement a eu un coût. Les absences ont été plus nombreuses lors de la première séance en visio, le temps que chacun·e s'adapte, et parce que certain·e·s membres étaient mobilisé·e·s sur le mouvement. La communication s'est également dégradée : les échanges spontanés d'une salle de TD disparaissent à distance. Nous l'avons compensé par des partages d'écran, davantage d'échanges sur Discord et des réunions physiques en dehors des TD.
 
--Taux d'absence plus conséquents sur la première séance en visio (temps d’adaptation, certains membres sont mobilisés sur le mouvement)
+Le travail a aussi été segmenté, pour que chacun·e puisse avancer de son côté, avec une salle de discussion toujours ouverte en cas de blocage ou de question sur un autre module. Cette contrainte a eu un effet positif : elle nous a poussé·e·s à mettre en place des moyens d'organisation formels, comme les tickets et les _Issues_ présentées plus loin, et à éprouver nos documents de conception. Quand on dépend entièrement des diagrammes pour travailler, on repère vite les éléments qui manquent et les endroits où la documentation est insuffisante.
 
--Communication altérée (adaptation avec des partages d’écran, plus d’échanges discord, réu physiques extra TDs)
-
--Travail segmenté pour pouvoir avancer chacun de notre côté, et salle de discussion ouverte en cas de blocage, d’interrogation concernant d’autres modules. => c’est l’occasion de mettre en place les moyens d’organisation formels : tickets, issues… et de tester les formalisations déjà établies : quand on dépends à 100% des diagrammes on trouve les endroits où il manque des éléments, les endroits où ils manquent de la documentation…
-
--Période des médians étalée et incertaine, adaptation nécessaire des temps de travail dédié à LO23
-
-
+Enfin, la période des médians, étalée et incertaine, nous a obligé·e·s à ajuster le temps consacré à LO23 d'une semaine à l'autre.
 
 === Modifications des objectifs et du calendrier
 
-Avec la baisse du nombre de séances de travail disponible, nous avons fait le choix de revoir à la baisse le nombre de fonctionnalités attendues, et de retirer entièrement la version 4 du projet. Nous obtenons ainsi le plan de versionnage suivant :
+Avec la baisse du nombre de séances de travail disponible, nous avons fait le choix de revoir à la baisse le nombre de fonctionnalités attendues, et de supprimer la version 4 du projet : la suppression de vidéo et la gestion des contacts sont abandonnées, tandis que l'import/export du profil est intégré à la version 3. Nous obtenons ainsi le plan de versionnage suivant :
 
 
 #let couleur = (
@@ -57,9 +52,10 @@ Avec la baisse du nombre de séances de travail disponible, nous avons fait le c
     ("K", "Voir profil autre utilisateur", "IHM Main", "F"),
     ("L", "Search vidéo", "Data, IHM Main", "I"),
     ("M", "Commentaires / notes", "Data, IHM Share", "J"),
+    ("O", "Importer/exporter profil utilisateur", "Data, IHM Main", "K"),
   )),
   ("Fin", (
-    ("Q", "Intégrations et tests globaux", "Tous", "A → P"),
+    ("Q", "Intégrations et tests globaux", "Tous", "A → M, O"),
     ("R", "Rédaction du compte rendu", "Tous", "Q"),
     ("S", "Préparation de la soutenance", "Tous", "R"),
   )),
@@ -68,7 +64,14 @@ Avec la baisse du nombre de séances de travail disponible, nous avons fait le c
 #development-tasks-table(taches, couleur)
 
 
-Le calendrier de travail final correspond au diagramme de Gantt suivant :
+Le calendrier de travail final correspond au diagramme de Gantt de la @fig-gantt-final.
+
+#figure(
+  image("../assets/gantt_final.png", width: 100%),
+  caption: [Diagramme de Gantt réel du projet],
+) <fig-gantt-final>
+
+Par rapport au planning initial (@fig-gantt), la V1 et les vacances sont inchangées. La V2 s'est étendue jusqu'au 21 novembre et s'est terminée par deux journées d'intégration, les 21 et 25 novembre, au lieu d'une semaine entière. La V3, lancée le 18 novembre en parallèle de la fin de la V2, a absorbé le téléchargement de vidéo (H) et l'import/export du profil (O). La V4 a été retirée : la suppression de vidéo (N) et les contacts (P) n'ont pas été réalisés. Le chemin critique est resté le même, mais l'intégration et les tests globaux (Q) ont été avancés au 2 décembre, ce qui laisse une semaine complète à la rédaction du rapport avant la soutenance.
 
 == Outil de suivi des tâches : les Issues
 
