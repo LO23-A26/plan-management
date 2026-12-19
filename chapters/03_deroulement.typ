@@ -70,4 +70,41 @@ Avec la baisse du nombre de séances de travail disponible, nous avons fait le c
 
 Le calendrier de travail final correspond au diagramme de Gantt suivant :
 
+== Outil de suivi des tâches : les Issues
+
+Certains modules ont choisi d'utiliser les _Issues_ sur Github pour faire le suivi des tâches au sein de l'équipe. En effet, celles-ci permettent de gérer simplement tout le cycle de vie de développement. 
+
+=== Assurer l'avancée du projet
+
+- créer des tâches pour chaque version, des sous tâches au besoin, des tâches pour les bugs, notamment si ça vient d'une autre équipe.
+
+- le manager peut facilement avoir en vue l'état d'avancement, et faire des review en comprenant vite de quoi il est question, ex @backlog_main
+
+#figure(
+  image("../assets/backlog_main.png", width: 90%),
+  caption: "Un exemple de backlog : Main en fin de projet"
+) <backlog_main>
+
+
+=== Permettre le travail de groupe
+
+
+- répartir les tâches (assignation, voir ce qu'il y a à faire)
+- tâches bloquantes
+
+=== Garder une trace du processus de conception
+
+- voir dans les comm la conception
+- lien ticket - commit - branche
+
+=== Le résultat de l'équipe Comm
+
+L'équipe comm a mis en place les Issues progressivement au cours de la conception, puis de manière significative au cours du développement. On repère bien sur la @burnup_comm les augmentations du nombre d'Issues ouvertes à chaque version de développement, puis qui se ferment progressivement.
+
+#figure(
+  image("../assets/screen_burnup_backlog_comm.png", width: 90%),
+  caption: "Courbe de Burnup des Issues de Comm sur 3 mois"
+) <burnup_comm>
+
+
 
