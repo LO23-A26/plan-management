@@ -76,6 +76,8 @@ Pour les trois règles de nommage, les expressions régulières ont été adapt�
 L’intérêt de cette analyse automatique est de détecter les écarts au moment où le code est écrit, plutôt que lors de l’intégration finale. Cela réduit le coût des corrections et évite que la personne chargée de la revue d’une Pull Request doive rechercher manuellement chaque problème de convention. 
 Avant l’ouverture d’une Pull Request, chaque membre doit donc vérifier qu’aucun problème SonarQube n’apparaisse dans les fichiers qu’iel a modifiés.
 
+Toustes les membres du projet avaient donc SonarQube d'installé sur leur IDE. Cependant, les modifications de règles ce sont faites au cours du projet, les membres n'avaient donc pas toustes les modifications de règles à jour.
+
 == Tests <quality-tests>
 
 Des tests ont été mis en place pour vérifier que le code fonctionne comme prévu, et qu'une modification ne casse pas une fonctionnalité existante. Un test automatisé est un petit programme qui exécute une partie de l'application dans une situation précise, puis vérifie que le résultat obtenu est bien celui attendu. Il peut être relancé autant de fois que nécessaire, en quelques secondes, et donne une réponse claire : il réussit ou il échoue.
