@@ -96,17 +96,14 @@ Une fois une tâche assignée, l'ensemble du processus de conception et de déve
 
 === Le résultat de l'équipe Comm
 
-L'équipe comm a mis en place les Issues progressivement au cours de la conception, puis de manière significative au cours du développement. On repère bien sur la @burnup_comm les augmentations du nombre d'Issues ouvertes à chaque version de développement, puis qui se ferment progressivement.
+L'équipe comm a mis en place les Issues progressivement au cours de la conception, puis de manière significative au cours du développement. On repère bien sur la @burnup_comm les augmentations du nombre d'Issues ouvertes à chaque version de développement, puis qui sont résolues au fil du temps.
 
 #figure(
   image("../assets/screen_burnup_backlog_comm.png", width: 90%),
   caption: "Courbe de Burnup des Issues de Comm sur 3 mois"
 ) <burnup_comm>
 
-
-
-
-=== Le management de l'équipe IHM Main
+== Le management de l'équipe IHM Main
 
 L'équipe IHM Main est composée de Rayan Barreddine (directeur), Rémi Zongo (responsable Git), Jeanne Collet (responsable qualité), Santiago Avellaneda Rodriguez (concepteur), Killian Debruyne (développeur) et Victoire Antoine (manager).
 
