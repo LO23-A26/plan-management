@@ -105,3 +105,29 @@ L'équipe comm a mis en place les Issues progressivement au cours de la concepti
 
 
 
+
+== Le management de l'équipe IHM Main
+
+L'équipe IHM Main est composée de Rayan Barreddine (directeur), Rémi Zongo (responsable Git), Jeanne Collet (responsable qualité), Santiago Avellaneda Rodriguez (concepteur), Killian Debruyne (développeur) et Victoire Antoine (manager).
+
+=== Répartir le travail
+
+Pour le dossier de conception, relu par l'enseignant le 9 octobre, un planning jour par jour a été fixé : diagrammes de classes terminés le mardi, car le reste en dépendait, intégration le mercredi, relecture le jeudi et envoi le vendredi. Une première répartition par spécialité s'est révélée déséquilibrée : certain·e·s membres se retrouvaient sans tâche. Elle a été refaite pour donner deux missions à chaque personne, dont une hors de sa spécialité. La charge est devenue équilibrée, et tout le monde connaissait l'ensemble du dossier.
+
+Pour le développement, chaque membre a porté un écran de la maquette : connexion et composants, navigation et recherche, mise en page et import/export, création du profil, consultation d'un profil distant, modification du profil. Les tâches dépendantes ont été enchaînées : la modification du profil a démarré à partir de la branche de la création du profil, dès que celle-ci a été poussée.
+
+=== Suivre l'avancement
+
+Le suivi s'appuie sur un kanban (@backlog_main), mis en place uniquement pour la phase de développement. Pendant la conception, en début de semestre, nous n'en avions pas encore : il nous a fallu un peu de temps pour trouver notre organisation. Pendant le développement, le kanban était consulté avant chaque séance pour savoir qui travaille sur quoi et ce qui bloque, puis fixer les missions de la séance. Pour la V3, les tickets ont été créés et assignés dès le 25 novembre : profil distant, recherche, import/export, mais aussi des tickets dédiés aux tests et aux reviews de ces fonctionnalités. Pendant le blocage, ce tableau a remplacé le tour de table en salle : c'était le seul moyen de savoir où en était chacun·e à distance.
+
+Chaque fonctionnalité est relue par un autre membre avant sa fusion. Ces relectures ont permis de corriger le nommage par rapport au dossier de conception, ou de repérer un conflit entre deux branches et de le résoudre en conservant le travail de chacun·e. Au total, plusieurs dizaines de pull requests ont été fusionnées dans la branche de développement du module.
+
+Au-delà des outils, l'objectif était surtout de garder une communication fluide au sein de l'équipe, sur Discord comme en présentiel. Tout le monde a fait preuve de bonne volonté, ce qui nous a permis, à la fin de chaque réunion, de répartir le travail dans une bonne ambiance. Nous savons que ce n'est pas toujours le cas dans un projet de groupe, et nous avons eu de la chance sur ce point.
+
+=== Coordonner avec les autres modules
+
+IHM Main est au centre de l'application : elle affiche ce que produisent Data, Communication et IHM Share. Une part importante du management a donc consisté à coordonner les échanges entre modules, surtout à distance. Deux règles ont été appliquées : chaque interface appartient au module qui la fournit, et on ne modifie pas le code d'une autre équipe sans son accord. Les demandes sont faites par écrit et de manière précise (fichier, ligne, raison). Par exemple, lors de l'intégration de la V2, une ligne côté Data empêchait la compilation : elle n'a été corrigée qu'après l'accord du directeur de Data, tandis que pour un problème côté Communication, nous avons attendu leur propre correctif.
+
+=== Bilan
+
+La principale difficulté a été de coordonner à distance des équipes qui dépendent les unes des autres. Avec le recul, il aurait fallu répartir le travail selon l'équité dès le départ plutôt que selon les spécialités.
