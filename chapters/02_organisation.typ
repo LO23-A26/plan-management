@@ -78,7 +78,7 @@ Enfin, l'OBS (_Organizational Breakdown Structure_) reprend le WBS en y associan
 
 Les charges ont été estimées par phase, puis tâche par tâche à partir du découpage présenté en @decoupage. Pour chaque fonctionnalité, les responsables du développement des modules concernés ont proposé une durée en jours de travail, en fonction de sa complexité et des échanges entre modules qu'elle implique. Les managers ont ensuite consolidé ces estimations dans le planning, en tenant compte des dépendances entre tâches et des vacances.
 
-Plutôt que d'ajouter une marge à chaque tâche, nous avons regroupé la marge dans des périodes d'intégration et de corrections après chaque version. Ces périodes servent de tampon : elles absorbent les retards et les écarts découverts à l'assemblage des modules.
+Plutôt que d'ajouter une marge à chaque tâche, nous avons concentré la marge dans les semaines d'intégration présentées en @planification.
 
 === Charges prévues et réalisées
 
@@ -93,7 +93,7 @@ Le projet s'est déroulé en deux grandes phases : une phase d'appropriation du 
     table.header([*Phase*], [*Activités*], [*Prévu*], [*Réalisé*]),
     [Conception], [Appropriation du cahier des charges, cas d'utilisation, diagrammes de séquence et de classes, interfaces entre modules, maquettes], [Dossier de conception relu par l'enseignant le 09/10], [Dossier rendu à temps, interfaces reprises en cours de développement],
     [V1], [Squelette, classes communes, connexion, création de compte, prototype IHM Share], [Fin le 21/10], [Intégrée dans develop le 18/11],
-    [V2], [Création de profil, partage, détails d'une vidéo], [Intégration du 11 au 18/11], [Intégration du 21 au 25/11],
+    [V2], [Création de profil, partage, détails d'une vidéo], [Intégration du 10 au 18/11], [Intégration du 21 au 25/11],
     [V3], [Lecture, téléchargement, profil distant, recherche, notes et commentaires, import/export], [Intégration du 25/11 au 02/12], [Intégration du 29/11 au 10/12, corrections jusqu'au 15/12],
     [V4], [Suppression de vidéo, contacts], [Du 02 au 09/12], [Retirée le 18/11],
     [Fin], [Tests globaux, rapports, soutenance], [À partir du 09/12], [Rapports et soutenance le 16/12],
@@ -103,17 +103,17 @@ Le projet s'est déroulé en deux grandes phases : une phase d'appropriation du 
 
 Pour donner un ordre de grandeur du volume horaire, chaque membre consacrait en moyenne environ 3 heures de TD et 2 heures de travail personnel par semaine au projet. Il s'agit d'une estimation : la charge variait d'une semaine à l'autre (médians, intégrations, rendus) et d'une personne à l'autre, certain·e·s ayant travaillé davantage, d'autres moins. Sur environ 13 semaines, de septembre à la soutenance et hors vacances, cela représente de l'ordre de 65 heures par personne, soit environ 1 560 heures pour les 24 membres du projet.
 
-À l'échelle individuelle, chaque membre a renseigné dans sa fiche de travail le temps prévu et le temps réel de ses tâches, de la conception au développement. Les totaux de ces fiches sont inférieurs à cette estimation, car elles ne recensent que les tâches identifiées, et non l'ensemble du temps passé en séance (réunions, échanges, aide aux autres membres).
+À l'échelle individuelle, chaque membre a renseigné dans une fiche de travail, fournie séparément de ce rapport, le temps prévu et le temps réel de ses tâches, de la conception au développement. Les totaux de ces fiches sont inférieurs à cette estimation, car elles ne recensent que les tâches identifiées, et non l'ensemble du temps passé en séance (réunions, échanges, aide aux autres membres).
 
 === Analyse des écarts
 
 La phase de conception a tenu ses délais, grâce à un planning jour par jour avant la relecture du 9 octobre. En revanche, une partie de ce travail a dû être reprise plus tard : les interfaces entre modules ont été retouchées pendant le développement, une charge que nous n'avions pas prévue.
 
-Le retard s'est concentré sur la V1, intégrée avec environ quatre semaines de retard. Il s'explique par la perte de séances pendant le blocage, juste avant les vacances (voir @deroulement). Il ne s'est pas cumulé ensuite : l'intégration de la V2 n'a pris qu'environ une semaine de retard, celle de la V3 environ huit jours. La révision du périmètre du 18 novembre, avec la suppression de la V4, a permis de rééquilibrer la charge restante.
+Le retard s'est concentré sur la V1, intégrée avec environ quatre semaines de retard. Il s'explique par la perte de séances pendant le blocage, juste avant les vacances (voir @deroulement). Il ne s'est pas cumulé ensuite : l'intégration de la V2 n'a pris qu'environ une semaine de retard, celle de la V3 environ huit jours.
 
 Avec le recul, nos estimations portaient surtout sur le développement des fonctionnalités. Elles sous-estimaient les charges transverses : l'appropriation du sujet, la reprise de la conception, la coordination entre modules, en particulier à distance, l'intégration et la documentation. Sur un prochain projet, nous estimerions ces activités comme des tâches à part entière.
 
-== Planification
+== Planification <planification>
 
 Au début du semestre, les tâches sont planifiées sur un diagramme de Gantt. Les fonctionnalités sont réparties entre le 7 octobre et le 16 décembre, pour laisser le temps nécessaire à leur développement. Le diagramme est présenté sur la @fig-gantt. En cours de projet, il a fallu revoir certaines dates, comme indiqué dans la section @deroulement. 
 
@@ -168,3 +168,28 @@ Plusieurs risques sont identifiés comme critiques (R1, R2 et R5). Nous avons mi
   matrice-risques(risques),
   caption: [Matrice des risques (probabilité x impact)],
 ) <fig-matrice>
+
+=== Suivi des risques au cours du projet
+
+Le @tab-risques-suivi reprend les risques identifiés en début de projet et indique s'ils se sont réalisés et comment nous y avons répondu.
+
+#figure(
+  table(
+    columns: (auto, 1fr, auto, 1.6fr),
+    stroke: 0.4pt + luma(180),
+    inset: 5pt,
+    align: (center + horizon, left + horizon, center + horizon, left + horizon),
+    fill: (_, y) => if y == 0 { luma(235) },
+    table.header([*ID*], [*Risque*], [*Réalisé ?*], [*Ce qui s'est passé et réponse apportée*]),
+    [R1], [Difficulté technique (upload, streaming vidéo)], [En partie], [Le téléchargement a été décalé de la V2 à la V3 pour laisser le temps de stabiliser le partage et la lecture.],
+    [R2], [Retard sur une tâche], [Oui], [La V1 a été intégrée avec environ quatre semaines de retard. Le planning a été revu par les managers le 18 novembre et les tâches réaffectées.],
+    [R3], [Mauvaises estimations des durées], [Oui], [Le développement de la V2 a été sous-estimé (voir @charges). La V4 a été retirée pour rééquilibrer la charge.],
+    [R4], [Équipier absent], [En partie], [Absences plus nombreuses lors des premières séances à distance et pendant la mobilisation. Le travail a été segmenté pour que chacun·e avance de son côté.],
+    [R5], [Problème d'intégration entre modules], [Oui], [Après la fusion de la V2, la branche principale ne compilait plus : interfaces désynchronisées entre modules. Les correctifs ont été regroupés sur une branche d'intégration dédiée avant la fusion.],
+    [R6], [Perte de code], [Non], [Le dépôt Git, les branches par module et les pull requests ont évité toute perte.],
+    [R7], [Mauvaise communication dans le groupe], [En partie], [La communication s'est dégradée à distance. Elle a été compensée par Discord, les partages d'écran et des réunions physiques hors TD.],
+  ),
+  caption: [Suivi des risques identifiés],
+) <tab-risques-suivi>
+
+Le risque qui a eu le plus d'impact n'avait pas été anticipé : le blocage de l'UTC et le passage des séances à distance (voir @deroulement). Il a déclenché ou aggravé plusieurs des risques prévus, en particulier les retards (R2), les estimations (R3) et la communication (R7). Avec le recul, nous aurions dû prévoir un risque d'indisponibilité des salles ou de passage à distance, avec un plan d'action défini à l'avance : outils de visioconférence, règles de communication écrite entre modules et rythme des points d'avancement.
